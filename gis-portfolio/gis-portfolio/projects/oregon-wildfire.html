@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oregon wildfire burn severity · Azriel GIS Portfolio</title>
+  <meta name="description" content="A scroll-driven map story on wildfire burn severity from satellite imagery in the Oregon Cascades.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#process">Skip to data sources, validation and limits</a>
+
+  <header class="story-header">
+    <a class="back" href="../index.html#oregon-wildfire">← Back to the map</a>
+    <h1>Oregon wildfire burn severity</h1>
+    <p class="lede">How badly did a Cascades wildfire burn, and where did it burn hottest? Mapped from before and after satellite images.
+      <span class="placeholder">Placeholder example project</span></p>
+  </header>
+
+  <main>
+    <div class="scrolly">
+      <div class="map-wrap">
+        <div id="story-map" role="region" aria-label="Interactive map of burn severity inside a wildfire perimeter in the Oregon Cascades. The text steps describe what it shows."></div>
+        <details class="map-ui" id="map-ui" open>
+          <summary class="map-box">Legend and layers</summary>
+          <div class="map-box" id="legend"></div>
+          <fieldset class="map-box" id="layer-toggles">
+            <legend><h3>Layers</h3></legend>
+          </fieldset>
+        </details>
+        <p class="visually-hidden" aria-live="polite" id="map-status"></p>
+      </div>
+
+      <div class="steps">
+        <section class="step" data-center="-122.15,44.85" data-zoom="9.8" data-layers="perimeter">
+          <h2>A fire in the western Cascades</h2>
+          <p>The dashed line is the final fire perimeter. Inside it, the fire burned unevenly: some stands were scorched, others barely touched. <span class="placeholder">Placeholder: the fire and its perimeter are invented</span></p>
+        </section>
+
+        <section class="step" data-center="-122.15,44.85" data-zoom="10.1" data-layers="severity,perimeter">
+          <h2>Severity from space</h2>
+          <p>The differenced Normalized Burn Ratio (dNBR) compares near and shortwave infrared before and after the fire. Brighter means more severe. Click any square to read its dNBR value.</p>
+          <p class="placeholder-block">PLACEHOLDER: values are synthetic. Replace <code>data/oregon-burn-severity.geojson</code> with your real output.</p>
+        </section>
+
+        <section class="step" data-center="-122.15,44.85" data-zoom="11.2" data-pitch="50" data-bearing="25" data-layers="severity,high,perimeter">
+          <h2>The core burned hottest</h2>
+          <p>Outlined squares are high severity, where most trees likely died. In this example they sit near the center of the fire. <span class="placeholder">Placeholder finding</span></p>
+        </section>
+
+        <section class="step" data-center="-122.15,44.85" data-zoom="10.1" data-layers="severity,high,perimeter">
+          <h2>Your turn</h2>
+          <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), tilt it with the compass, turn layers on and off, and click squares for values.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <p class="placeholder-block">This whole project is a <strong>placeholder example</strong>. Swap it for one of your own projects, or tell me to remove it.</p>
+
+      <h3>Data sources</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Resolution and dates</th><th scope="col">Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Landsat 8 and 9 Collection 2 Level-2</td><td>USGS</td><td>30 m, one summer before and one after the fire</td><td>NBR and dNBR</td></tr>
+            <tr><td>Fire perimeter</td><td>NIFC Open Data</td><td>Final perimeter</td><td>Clipping the analysis</td></tr>
+            <tr><td>MTBS burn severity</td><td>USGS and USDA Forest Service</td><td>30 m</td><td>Validation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Method</h3>
+      <ol>
+        <li>Built cloud-free composites for matching seasons before and after the fire to limit differences in sun angle and plant growth stage.</li>
+        <li>Computed NBR = (NIR − SWIR2) / (NIR + SWIR2) for each, then dNBR = NBR before − NBR after.</li>
+        <li>Classed dNBR with the Key and Benson thresholds (0.10, 0.27, 0.44, 0.66).</li>
+      </ol>
+
+      <h3>Validation</h3>
+      <ul>
+        <li>Compared classes with the MTBS severity product for the same fire. <span class="placeholder">Add agreement figure</span></li>
+        <li>Checked a sample of high severity cells against post-fire aerial imagery.</li>
+      </ul>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>dNBR measures change in the canopy, not soil damage or what happens below the trees.</li>
+        <li>Fixed thresholds were developed for other forests and may not fit every vegetation type.</li>
+        <li>Smoke, snow and shadow on steep slopes can distort individual pixels.</li>
+      </ul>
+
+      <h3>Accessibility</h3>
+      <p>Severity uses the upper part of the inferno ramp, with gray for unburned or very low. Brightness rises with severity, so the worst burns stand out on the dark map. Every class reaches at least 3:1 contrast with the basemap, high severity is also outlined, and every value can be read by clicking.</p>
+    </section>
+  </main>
+
+  <footer>
+    Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
+    <a href="../index.html">Back to all projects</a>
+  </footer>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="../js/config.js"></script>
+  <script>
+    // Colors are checked in tools/check_contrast.py
+    const SEV = ["#6b6b6b", "#d44842", "#f37819", "#fcb519", "#fcffa4"];
+    const NAMES = ["", "Unburned or very low", "Low", "Moderate-low", "Moderate-high", "High"];
+    window.STORY = {
+      data: "../data/oregon-burn-severity.geojson",
+      layers: [
+        { id: "severity", label: "Burn severity", popup: true, layer: {
+          type: "fill", filter: ["has", "severity"],
+          paint: {
+            "fill-color": ["match", ["get", "severity"], 1, SEV[0], 2, SEV[1], 3, SEV[2], 4, SEV[3], SEV[4]],
+            "fill-opacity": ["match", ["get", "severity"], 1, 0.4, 0.8],
+          } } },
+        { id: "high", label: "Outline high severity", layer: {
+          type: "line", filter: ["all", ["has", "severity"], ["==", ["get", "severity"], 5]],
+          paint: { "line-color": "#ffffff", "line-width": 1.2 } } },
+        { id: "perimeter", label: "Fire perimeter", layer: {
+          type: "line", filter: ["has", "perimeter"],
+          paint: { "line-color": "#ffffff", "line-width": 2.5, "line-dasharray": [3, 2] } } },
+      ],
+      legend: {
+        title: "Burn severity (dNBR)",
+        items: [
+          { color: SEV[0], label: "Unburned or very low (under 0.10)" },
+          { color: SEV[1], label: "Low (0.10 to 0.27)" },
+          { color: SEV[2], label: "Moderate-low (0.27 to 0.44)" },
+          { color: SEV[3], label: "Moderate-high (0.44 to 0.66)" },
+          { color: SEV[4], label: "High (over 0.66)" },
+        ],
+        note: "Placeholder data. Click a square for its value.",
+      },
+      popup: (p) => `<strong>${NAMES[Number(p.severity)] || ""} severity</strong><br>dNBR ${Number(p.dnbr).toFixed(2)}<br><em>Placeholder value</em>`,
+    };
+  </script>
+  <script src="../js/story.js"></script>
+</body>
+</html>

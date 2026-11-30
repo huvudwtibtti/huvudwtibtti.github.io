@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binghamton alumni map · Azriel GIS Portfolio</title>
+  <meta name="description" content="A scroll-driven map story built from alumni data, centered on Binghamton, New York.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#process">Skip to data sources, validation and limits</a>
+
+  <header class="story-header">
+    <a class="back" href="../index.html#binghamton-alumni">← Back to the map</a>
+    <h1>Binghamton alumni map</h1>
+    <p class="lede">Story to be written from your alumni data.
+      <span class="placeholder">Waiting on data and write-up</span></p>
+  </header>
+
+  <main>
+    <div class="scrolly">
+      <div class="map-wrap">
+        <div id="story-map" role="region" aria-label="Interactive map centered on Binghamton, New York. The alumni layer has not been added yet."></div>
+        <details class="map-ui" id="map-ui" open>
+          <summary class="map-box">Legend and layers</summary>
+          <div class="map-box" id="legend"></div>
+          <fieldset class="map-box" id="layer-toggles">
+            <legend><h3>Layers</h3></legend>
+          </fieldset>
+        </details>
+        <p class="visually-hidden" aria-live="polite" id="map-status"></p>
+      </div>
+
+      <div class="steps">
+        <section class="step" data-center="-75.92,42.10" data-zoom="10.5" data-layers="campus">
+          <h2>Starting in Binghamton</h2>
+          <p class="placeholder-block">PLACEHOLDER: the alumni layer goes here. The GeoPackage that was sent opened fine but had no layers in it, so the map only shows Binghamton for now.</p>
+        </section>
+
+        <section class="step" data-center="-75.5,42.5" data-zoom="6" data-layers="campus">
+          <h2>Where alumni went</h2>
+          <p class="placeholder-block">PLACEHOLDER: this step will zoom out to show the alumni data. Its exact view and layers depend on what the data holds.</p>
+        </section>
+
+        <section class="step" data-center="-75.5,42.5" data-zoom="6" data-layers="campus">
+          <h2>Your turn</h2>
+          <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), and turn layers on and off.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <p class="placeholder-block">To be written from your notes: data sources, how the alumni records were geocoded or joined, validation steps, limits, and how individual privacy was protected.</p>
+    </section>
+  </main>
+
+  <footer>
+    Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
+    <a href="../index.html">Back to all projects</a>
+  </footer>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="../js/config.js"></script>
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    window.STORY = {
+      data: "../data/binghamton-alumni.geojson",
+      layers: [
+        { id: "campus", label: "Binghamton University", popup: true, layer: {
+          type: "circle",
+          paint: { "circle-radius": 8, "circle-color": "#ffc857", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } } },
+      ],
+      legend: {
+        title: "Alumni map",
+        items: [{ color: "#ffc857", label: "Binghamton University", round: true }],
+        note: "Alumni layer not added yet.",
+      },
+      popup: (p) => `<strong>${esc(p.label)}</strong>`,
+    };
+  </script>
+  <script src="../js/story.js"></script>
+</body>
+</html>

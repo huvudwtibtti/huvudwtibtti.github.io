@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chicago transit access · Azriel GIS Portfolio</title>
+  <meta name="description" content="A scroll-driven map story on walking time to frequent transit in Chicago.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#process">Skip to data sources, validation and limits</a>
+
+  <header class="story-header">
+    <a class="back" href="../index.html#chicago-transit">← Back to the map</a>
+    <h1>Chicago transit access</h1>
+    <p class="lede">How long does it take to walk to a train or bus that comes every 15 minutes or better, and who is left more than half an hour away?
+      <span class="placeholder">Placeholder example project</span></p>
+  </header>
+
+  <main>
+    <div class="scrolly">
+      <div class="map-wrap">
+        <div id="story-map" role="region" aria-label="Interactive map of walking time to frequent transit in Chicago. The text steps describe what it shows."></div>
+        <details class="map-ui" id="map-ui" open>
+          <summary class="map-box">Legend and layers</summary>
+          <div class="map-box" id="legend"></div>
+          <fieldset class="map-box" id="layer-toggles">
+            <legend><h3>Layers</h3></legend>
+          </fieldset>
+        </details>
+        <p class="visually-hidden" aria-live="polite" id="map-status"></p>
+      </div>
+
+      <div class="steps">
+        <section class="step" data-center="-87.69,41.87" data-zoom="10.3" data-layers="routes">
+          <h2>A city built around its rail lines</h2>
+          <p>Rail lines fan out from the Loop. This analysis asks how far each block is, on foot, from frequent service. <span class="placeholder">Placeholder: the lines and stations are invented</span></p>
+        </section>
+
+        <section class="step" data-center="-87.69,41.87" data-zoom="10.4" data-layers="access,routes">
+          <h2>Walking time, block by block</h2>
+          <p>Each square is about 1 km across. Brighter means a shorter walk to frequent transit. Click any square to read its walking time.</p>
+          <p class="placeholder-block">PLACEHOLDER: walking times are straight-line distances to invented stations. Replace <code>data/chicago-transit-access.geojson</code> with your real network analysis.</p>
+        </section>
+
+        <section class="step" data-center="-87.75,41.95" data-zoom="11.6" data-pitch="35" data-layers="access,routes,far,stations">
+          <h2>Gaps between the lines</h2>
+          <p>Outlined squares are more than 30 minutes from frequent service. In this example they fall in the wedges between rail corridors. <span class="placeholder">Placeholder finding</span></p>
+        </section>
+
+        <section class="step" data-center="-87.63,41.88" data-zoom="12.6" data-pitch="45" data-bearing="-20" data-layers="access,routes,stations">
+          <h2>The Loop is covered several times over</h2>
+          <p>Downtown, nearly every block is within 10 minutes of several stations. <span class="placeholder">Placeholder finding</span></p>
+        </section>
+
+        <section class="step" data-center="-87.69,41.87" data-zoom="10.4" data-layers="access,routes,stations,far">
+          <h2>Your turn</h2>
+          <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), turn layers on and off, and click squares, lines or stations for details.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <p class="placeholder-block">This whole project is a <strong>placeholder example</strong>. Swap it for one of your own projects, or tell me to remove it.</p>
+
+      <h3>Data sources</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Resolution and dates</th><th scope="col">Used for</th></tr></thead>
+          <tbody>
+            <tr><td>GTFS schedule feed</td><td>Chicago Transit Authority</td><td>One weekday service period</td><td>Stops and trip frequency</td></tr>
+            <tr><td>Street network</td><td>OpenStreetMap</td><td>Current extract</td><td>Walking routes</td></tr>
+            <tr><td>Census blocks and ACS population</td><td>US Census Bureau</td><td>2020 blocks, 5-year ACS</td><td>Who lives in each gap</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Method</h3>
+      <ol>
+        <li>Kept stops with weekday headways of 15 minutes or better between 7 AM and 7 PM.</li>
+        <li>Computed walking time over the street network from each grid cell's center to the nearest kept stop, at 4.8 km/h.</li>
+        <li>Joined population to cells to count residents beyond 30 minutes.</li>
+      </ol>
+
+      <h3>Validation</h3>
+      <ul>
+        <li>Spot-checked 50 cells against a routing app's walking times. <span class="placeholder">Add your error figure</span></li>
+        <li>Compared stop frequency with CTA's published service standards.</li>
+      </ul>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>Schedules are not reliability. A train every 10 minutes on paper can be slower in practice.</li>
+        <li>Walking speed varies, and the network ignores barriers like unsafe crossings and steep stairs.</li>
+        <li>Nights and weekends have far less frequent service than this map shows.</li>
+      </ul>
+
+      <h3>Accessibility</h3>
+      <p>Walking time uses the cividis ramp, which was designed to read the same for people with and without color vision deficiency. Brightness rises as the walk gets shorter. Every class reaches at least 3:1 contrast with the basemap, places beyond 30 minutes are also outlined, and every value can be read by clicking.</p>
+    </section>
+  </main>
+
+  <footer>
+    Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
+    <a href="../index.html">Back to all projects</a>
+  </footer>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="../js/config.js"></script>
+  <script>
+    // Colors are checked in tools/check_contrast.py. Shortest walk is brightest.
+    const WALK = ["#fee838", "#e1cc55", "#c4b56c", "#a69d75", "#7c7b78"];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    window.STORY = {
+      data: "../data/chicago-transit-access.geojson",
+      layers: [
+        { id: "access", label: "Walking time to frequent transit", popup: true, layer: {
+          type: "fill", filter: ["has", "walk_min"],
+          paint: {
+            "fill-color": ["step", ["get", "walk_min"], WALK[0], 10, WALK[1], 20, WALK[2], 30, WALK[3], 45, WALK[4]],
+            "fill-opacity": 0.7,
+          } } },
+        { id: "far", label: "Outline more than 30 minutes", layer: {
+          type: "line", filter: ["all", ["has", "walk_min"], [">", ["get", "walk_min"], 30]],
+          paint: { "line-color": "#ffffff", "line-width": 1.2 } } },
+        { id: "routes", label: "Rail lines", popup: true, layer: {
+          type: "line", filter: ["has", "route"],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": "#7cc4ff", "line-width": 4 } } },
+        { id: "stations", label: "Stations", popup: true, layer: {
+          type: "circle", filter: ["has", "station"],
+          paint: { "circle-radius": 6, "circle-color": "#0e0e0e", "circle-stroke-color": "#7cc4ff", "circle-stroke-width": 3 } } },
+      ],
+      legend: {
+        title: "Walk to frequent transit",
+        items: [
+          { color: WALK[0], label: "Under 10 minutes" },
+          { color: WALK[1], label: "10 to 20 minutes" },
+          { color: WALK[2], label: "20 to 30 minutes" },
+          { color: WALK[3], label: "30 to 45 minutes" },
+          { color: WALK[4], label: "Over 45 minutes" },
+          { color: "#7cc4ff", label: "Rail line" },
+        ],
+        note: "Placeholder data. Click a square, line or station for details.",
+      },
+      popup: (p) => p.station ? `<strong>${esc(p.station)}</strong><br><em>Placeholder station</em>`
+        : p.route ? `<strong>${esc(p.route)}</strong><br><em>Placeholder line</em>`
+        : `<strong>${esc(p.walk_min)} minute walk</strong> to frequent transit<br><em>Placeholder value</em>`,
+    };
+  </script>
+  <script src="../js/story.js"></script>
+</body>
+</html>
