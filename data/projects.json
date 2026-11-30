@@ -1,0 +1,62 @@
+[
+  {
+    "id": "binghamton-alumni",
+    "title": "Binghamton alumni map",
+    "place": "Binghamton, New York",
+    "center": [
+      -75.9695,
+      42.0894
+    ],
+    "zoom": 11,
+    "summary": "PLACEHOLDER: alumni map story, data and write-up coming soon.",
+    "url": "projects/binghamton-alumni.html"
+  },
+  {
+    "id": "coachella-vegetation",
+    "title": "Coachella Valley vegetation change",
+    "place": "Palm Springs area, Coachella Valley, California",
+    "center": [
+      -116.54,
+      33.8
+    ],
+    "zoom": 10.2,
+    "summary": "June greenness from 2015 to 2025 across the Agua Caliente reservation's checkerboard, from Landsat. Sections mostly inside the reservation got greener (median +0.023), while sections mostly on non-reservation land changed less and held most of the losses.",
+    "url": "projects/coachella-valley.html"
+  },
+  {
+    "id": "nyc-flood",
+    "title": "New York flood exposure",
+    "place": "New York City, New York",
+    "center": [
+      -73.93,
+      40.66
+    ],
+    "zoom": 10.4,
+    "summary": "PLACEHOLDER: Which neighborhoods and critical facilities sit in the highest coastal and stormwater flood exposure classes?",
+    "url": "projects/nyc-flood.html"
+  },
+  {
+    "id": "oregon-wildfire",
+    "title": "Oregon wildfire burn severity",
+    "place": "Western Cascades, Oregon",
+    "center": [
+      -122.15,
+      44.85
+    ],
+    "zoom": 9.8,
+    "summary": "PLACEHOLDER EXAMPLE: How badly did a Cascades wildfire burn, and where did it burn hottest? Mapped from before and after Landsat images.",
+    "url": "projects/oregon-wildfire.html"
+  },
+  {
+    "id": "chicago-transit",
+    "title": "Chicago transit access",
+    "place": "Chicago, Illinois",
+    "center": [
+      -87.69,
+      41.87
+    ],
+    "zoom": 10.3,
+    "summary": "PLACEHOLDER EXAMPLE: How long is the walk to frequent transit, and who is left more than half an hour away?",
+    "url": "projects/chicago-transit.html"
+  }
+]

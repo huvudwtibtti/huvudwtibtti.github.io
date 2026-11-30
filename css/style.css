@@ -1,0 +1,116 @@
+/* Shared styles. Colors were checked with tools/check_contrast.py */
+:root {
+  --bg: #0b0d10;
+  --panel: #14181d;
+  --panel-border: #2a3139;
+  --text: #e8ecef;
+  --muted: #a9b4bf;
+  --accent: #ffc857;      /* pin glow + links, 12.5:1 on the basemap */
+  --focus: #7cc4ff;
+  --radius: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; }
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; }
+
+.skip-link { position: absolute; left: 8px; top: -60px; background: var(--accent); color: #111; padding: 8px 12px; border-radius: 6px; z-index: 100; font-weight: 600; }
+.skip-link:focus { top: 8px; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Placeholder marker, so nothing fake is mistaken for real work */
+.placeholder { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #111; background: var(--accent); border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
+.placeholder-block { border-left: 4px solid var(--accent); padding-left: 12px; }
+
+/* ---------- Homepage ---------- */
+.home { height: 100vh; height: 100dvh; overflow: hidden; }
+#map { position: absolute; inset: 0; }
+.home-panel { position: absolute; z-index: 5; top: 16px; left: 16px; width: min(360px, calc(100% - 32px));
+  max-height: calc(100% - 32px); overflow: auto; background: rgba(20, 24, 29, 0.94); border: 1px solid var(--panel-border);
+  border-radius: var(--radius); padding: 18px 20px; }
+.home-panel h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.home-panel .role { margin: 0 0 14px; color: var(--muted); }
+.project-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.project-list button { width: 100%; text-align: left; background: transparent; color: var(--text); border: 1px solid var(--panel-border);
+  border-radius: 8px; padding: 10px 12px; font: inherit; cursor: pointer; }
+.project-list button:hover, .project-list button[aria-current="true"] { border-color: var(--accent); }
+.project-list .place { display: block; color: var(--muted); font-size: 0.88rem; }
+
+.project-card { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--panel-border); }
+.project-card[hidden] { display: none; }
+.project-card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.project-card p { margin: 0 0 10px; color: var(--muted); }
+.btn { display: inline-block; background: var(--accent); color: #111; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 8px; }
+.linklike { background: none; border: 0; padding: 0; margin-top: 10px; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.links { margin-top: 16px; font-size: 0.92rem; color: var(--muted); }
+
+/* Glowing pin. The glow is a static halo plus a pulse that stops under reduced motion */
+.pin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); cursor: pointer; padding: 0;
+  box-shadow: 0 0 6px 2px rgba(255, 200, 87, 0.9), 0 0 22px 8px rgba(255, 200, 87, 0.45); position: relative; }
+.pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 200, 87, 0.7); animation: pulse 2.4s ease-out infinite; }
+.pin:hover, .pin[aria-pressed="true"] { transform: scale(1.2); }
+@keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+
+/* ---------- Story pages ---------- */
+.story-header { padding: 20px 16px 8px; max-width: 1200px; margin: 0 auto; }
+.story-header .back { font-size: 0.95rem; }
+.story-header h1 { margin: 10px 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.story-header .lede { color: var(--muted); max-width: 60ch; margin: 0; }
+
+.scrolly { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+.map-wrap { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 16px 0; grid-column: 2; grid-row: 1; }
+#story-map { width: 100%; height: 100%; border-radius: var(--radius); border: 1px solid var(--panel-border); }
+.steps { grid-column: 1; grid-row: 1; padding: 30vh 0 40vh; }
+.step { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 60vh; opacity: 0.55; transition: opacity 0.3s, border-color 0.3s; }
+.step.is-active { opacity: 1; border-color: var(--accent); }
+.step:last-child { margin-bottom: 0; }
+.step h2 { margin-top: 0; font-size: 1.2rem; }
+
+.map-ui { position: absolute; z-index: 3; top: 28px; left: 12px; display: grid; gap: 8px; max-width: min(280px, calc(100% - 24px)); }
+.map-box { background: rgba(20, 24, 29, 0.94); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
+fieldset.map-box { margin: 0; }
+fieldset.map-box legend { padding: 0; }
+fieldset.map-box legend h3 { margin: 0 0 4px; }
+.map-ui summary { cursor: pointer; font-weight: 600; width: max-content; }
+.map-ui[open] summary { margin-bottom: 0; }
+.map-box h3 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.map-box label { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+.map-box input { width: 18px; height: 18px; accent-color: var(--accent); }
+.legend-row { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+.swatch { width: 18px; height: 14px; border-radius: 3px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); }
+.legend-note { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; }
+
+.process { max-width: 900px; margin: 0 auto; padding: 40px 16px 80px; }
+.process h2 { font-size: 1.6rem; border-top: 1px solid var(--panel-border); padding-top: 28px; }
+.process h3 { margin-top: 28px; }
+.process table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.process th, .process td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--panel-border); vertical-align: top; }
+.process th { color: var(--muted); font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+footer { text-align: center; color: var(--muted); padding: 24px 16px 40px; font-size: 0.9rem; }
+
+.maplibregl-popup-content { background: var(--panel); color: var(--text); border: 1px solid var(--panel-border); font-family: var(--font); }
+.maplibregl-popup-tip { border-top-color: var(--panel) !important; border-bottom-color: var(--panel) !important; }
+.maplibregl-popup-close-button { color: var(--text); font-size: 18px; }
+
+/* Phones: map pinned on top, steps scroll over the lower half */
+@media (max-width: 800px) {
+  .scrolly { display: block; padding: 0 16px; }
+  /* Map stays on top; story cards scroll up beneath it in the lower part of the screen */
+  .map-wrap { height: 55vh; height: 55dvh; padding: 8px 0; z-index: 3; background: var(--bg); }
+  .steps { position: relative; z-index: 1; padding: 10vh 0 30vh; }
+  .step { margin-bottom: 50vh; opacity: 0.95; }
+  .map-ui { top: 16px; }
+  .map-ui .legend-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin::after { animation: none; opacity: 0.6; transform: scale(1.5); }
+  .step { transition: none; }
+}
