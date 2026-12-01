@@ -1,44 +1,351 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Azriel · GIS Portfolio</title>
-  <meta name="description" content="A GIS portfolio where every project is a pin on the map.">
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kobold - A Simple Home Screen for KOReader</title>
+<meta name="description" content="kobold is a clean, simple home screen for KOReader. Download the latest release for Windows, follow a few easy steps, and start reading with a friendlier interface today.">
+<meta name="keywords" content="koreader, koreader plugin, koreader plugins, kobold, koreader home screen, koreader windows, koreader launcher, ebook reader interface, e-reader home screen">
+<meta name="author" content="kobold contributors">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4b2e83">
+<link rel="canonical" href="https://github.com/huvudwtibtti/kobold">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kobold">
+<meta property="og:title" content="kobold - A Simple Home Screen for KOReader">
+<meta property="og:description" content="Yet another home screen for KOReader. A friendlier starting point for your e-books, with big buttons and a layout that gets out of your way.">
+<meta property="og:url" content="https://github.com/huvudwtibtti/kobold/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kobold - A Simple Home Screen for KOReader">
+<meta name="twitter:description" content="Yet another home screen for KOReader. Download the latest release and give your reading app a cleaner front door.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "kobold",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "description": "kobold is a home screen for KOReader that presents your library in a simple, readable layout.",
+  "url": "https://github.com/huvudwtibtti/kobold/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f3ef;
+    color: #24211d;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 22px 72px 22px;
+  }
+  header.hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 38px 30px 34px 30px;
+    box-shadow: 0 6px 22px rgba(36, 33, 29, 0.09);
+    margin-bottom: 34px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.4px;
+    color: #1d1a17;
+  }
+  .tagline {
+    font-size: 1.08rem;
+    color: #55504a;
+    margin: 0 auto 26px auto;
+    max-width: 560px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 46px 0 14px 0;
+    letter-spacing: -0.2px;
+    color: #1d1a17;
+    border-bottom: 2px solid #e6e1d9;
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #2f2a25;
+  }
+  p {
+    margin: 0 0 16px 0;
+  }
+  ul, ol {
+    margin: 0 0 18px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a {
+    color: #5b3fa8;
+    text-decoration: none;
+    border-bottom: 1px solid #c9bce8;
+  }
+  a:hover {
+    color: #3d2a75;
+    border-bottom-color: #5b3fa8;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #6c3fc5 0%, #12827c 100%);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 999px;
+    border-bottom: none;
+    box-shadow: 0 5px 16px rgba(76, 47, 140, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(76, 47, 140, 0.4);
+  }
+  .btn-note {
+    font-size: 0.9rem;
+    color: #6b655d;
+    margin-top: 14px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 3px 12px rgba(36, 33, 29, 0.07);
+    margin-bottom: 20px;
+  }
+  .callout {
+    background: #fdf8ec;
+    border-left: 5px solid #e2b03c;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    box-shadow: 0 2px 8px rgba(36, 33, 29, 0.05);
+  }
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+  .download-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px 28px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(36, 33, 29, 0.1);
+    margin: 24px 0 8px 0;
+  }
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .feature {
+    flex: 1 1 240px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 3px 12px rgba(36, 33, 29, 0.07);
+  }
+  .feature h3 {
+    margin-top: 0;
+  }
+  .feature p {
+    margin-bottom: 0;
+    font-size: 0.97rem;
+    color: #55504a;
+  }
+  dl {
+    margin: 0 0 18px 0;
+  }
+  dt {
+    font-weight: 700;
+    margin-top: 18px;
+    color: #2f2a25;
+  }
+  dd {
+    margin: 6px 0 0 0;
+    color: #4a453f;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid #e0dbd2;
+    font-size: 0.88rem;
+    color: #7a746c;
+    text-align: center;
+  }
+  code {
+    background: #ece8e1;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    color: #3a352f;
+  }
+  @media (max-width: 560px) {
+    body {
+      font-size: 16px;
+    }
+    .wrap {
+      padding: 20px 14px 56px 14px;
+    }
+    header.hero {
+      padding: 28px 20px 26px 20px;
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 1.62rem;
+    }
+    h2 {
+      font-size: 1.24rem;
+      margin-top: 38px;
+    }
+    .btn {
+      display: block;
+      padding: 15px 20px;
+    }
+    .download-box {
+      padding: 24px 18px;
+    }
+  }
+</style>
 </head>
-<body class="home">
-  <a class="skip-link" href="#projects">Skip to the project list</a>
+<body>
+<div class="wrap">
 
-  <div id="map" role="region" aria-label="World map with one pin per project. Use the project list to open a project with the keyboard."></div>
+<header class="hero">
+<h1>📚 kobold - A Simpler Home Screen for KOReader</h1>
+<p class="tagline">Yet another home screen for KOReader. A clean starting point that puts your books, your progress, and your next read within easy reach, without the clutter.</p>
+<a class="btn" href="https://github.com/huvudwtibtti/kobold/releases">⬇ Download kobold for Windows</a>
+<p class="btn-note">Free and open source. Visit the link to download the application.</p>
+</header>
 
-  <main class="home-panel">
-    <!-- PLACEHOLDER: name, role line and links are guesses. Replace with your own. -->
-    <h1>Azriel</h1>
-    <p class="role">GIS analyst · remote sensing, flood risk, accessible cartography <span class="placeholder">Placeholder</span></p>
-    <p>Every project is a pin. Pick one on the map or in the list to fly there.</p>
+<h2>👋 What Is kobold?</h2>
+<p>kobold is a home screen for KOReader. If you have ever opened KOReader and felt like you were staring at a control panel instead of a bookshelf, kobold is built for exactly that feeling. It gives you a calmer, friendlier front page, so the first thing you see when you sit down to read is your library, not a wall of settings.</p>
+<p>KOReader is a popular reading application for e-books, and it is genuinely powerful. That power comes with options, menus, and panels layered on top of each other. kobold sits on top of that foundation and reorganises the first screen into something you can understand at a glance. Think of it as the front door to a very large house: the house has not changed, but now you can actually find the living room.</p>
+<p>This page is written for people who just want to read. You do not need to know anything about programming, plugins, or configuration files. If you can download a file and double-click it, you have all the skills required.</p>
 
-    <h2 class="visually-hidden" id="projects">Projects</h2>
-    <ul class="project-list" id="project-list" aria-labelledby="projects"></ul>
+<h2>✨ What kobold Does for You</h2>
+<div class="feature-grid">
+<div class="feature">
+<h3>🏠 A Clear Starting Point</h3>
+<p>Instead of landing in a technical view, you are greeted by a home screen with a short, readable layout. Everything has room to breathe.</p>
+</div>
+<div class="feature">
+<h3>📖 Your Books Up Front</h3>
+<p>Recently opened titles and your current reading position are the focus, so resuming where you left off takes one click instead of a hunt through menus.</p>
+</div>
+<div class="feature">
+<h3>🔘 Big, Obvious Buttons</h3>
+<p>Labels are plain words, and buttons are sized for real fingers and real cursors. Nothing important is hidden behind an icon you have to guess at.</p>
+</div>
+<div class="feature">
+<h3>🧩 Works With KOReader</h3>
+<p>kobold is built as a KOReader plugin. It does not replace your reader or your library. It simply changes what you see when you arrive.</p>
+</div>
+<div class="feature">
+<h3>⚡ Light and Quick</h3>
+<p>No accounts, no sign-ups, no background services. It starts with your reader and stays out of the way while you read.</p>
+</div>
+<div class="feature">
+<h3>🆓 Free and Open Source</h3>
+<p>Anyone can look at how it works, suggest improvements, or adapt it for their own device. No licence fees, ever.</p>
+</div>
+</div>
 
-    <section class="project-card" id="project-card" hidden aria-live="polite">
-      <h2 id="card-title"></h2>
-      <p id="card-summary"></p>
-      <a class="btn" id="card-link" href="#">Read the story</a>
-      <p><button type="button" class="linklike" id="card-reset">Back to all projects</button></p>
-    </section>
+<h2>💻 Getting Started on Windows</h2>
+<p>Getting kobold onto your Windows computer takes just a few minutes. Read through the steps below once, then follow them in order. There is no complicated setup and nothing to configure by hand.</p>
 
-    <p class="links">
-      <a href="https://github.com/jacobazthompson/jacobazthompson.github.io">Code on GitHub</a> ·
-      <a href="mailto:you@example.com">Email</a> ·
-      <a href="#">Résumé (PDF)</a>
-      <span class="placeholder">Placeholder</span>
-    </p>
-  </main>
+<div class="download-box">
+<p style="font-size:1.05rem; margin-bottom:22px;"><strong>Step one is the download.</strong> Visit the official release page, choose the newest release listed at the top, and save the file to a folder you can find again, such as your Downloads folder or your Desktop.</p>
+<a class="btn" href="https://github.com/huvudwtibtti/kobold/releases">⬇ Get kobold from the Releases Page</a>
+<p class="btn-note">Visit this link to download the application.</p>
+</div>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/home.js"></script>
+<h3>Step-by-Step Instructions</h3>
+<ol>
+<li><strong>Open the download page.</strong> Click the big button above. It takes you to the official kobold releases page.</li>
+<li><strong>Pick the newest release.</strong> Releases are listed with the most recent one at the top. Older versions are below it, but you want the top one.</li>
+<li><strong>Download the file.</strong> Under that release, find the file listed for download and save it to your computer. Remember where you saved it, because you will need it in a moment.</li>
+<li><strong>Check the folder.</strong> Open your Downloads folder. If your browser shows the file at the bottom of the window, you can click it there to open its folder.</li>
+<li><strong>Run the application.</strong> Double-click the downloaded file. If Windows shows a blue or yellow security prompt, choose the option that lets it run. This prompt appears for many small, independent tools and is not a sign that anything is wrong.</li>
+<li><strong>Start reading.</strong> Once kobold is running, you will see the home screen. From there you can browse your library and open a book.</li>
+</ol>
+
+<div class="callout">
+<p><strong>💡 A quick tip about that Windows warning.</strong> Windows sometimes warns you about files it has not seen before. That is normal for community-made software that does not pay for a commercial certificate. If you want extra reassurance, you can compare the file name on the release page with the file you downloaded before running it. They should match exactly.</p>
+</div>
+
+<h2>🛠️ If Something Does Not Work</h2>
+<p>Most first-time problems come down to one of a handful of small things. Work through the list below before assuming the software is broken.</p>
+<dl>
+<dt>The download will not start</dt>
+<dd>Make sure you are on the releases page and not the main project page. The main page shows the source code; the releases page is where ready-to-use files live. Also check that your browser is not blocking the download in a bar at the top of the window.</dd>
+
+<dt>Windows will not open the file</dt>
+<dd>Right-click the file and choose the option to run it, or use the "Run anyway" option on the security prompt. On some systems you may need to open the file's properties and allow it to run.</dd>
+
+<dt>The window closes immediately</dt>
+<dd>This usually means the file was not fully downloaded. Delete it, go back to the releases page, and download it again on a stable connection.</dd>
+
+<dt>Nothing looks different</dt>
+<dd>Close KOReader completely and reopen it. Home screen changes usually appear the next time the reader starts, not while it is already running.</dd>
+
+<dt>You are not sure which release to choose</dt>
+<dd>Always choose the newest one at the top of the releases page. Older releases are kept for people with older setups, but a first-time user never needs them.</dd>
+</dl>
+
+<h2>❓ Frequently Asked Questions</h2>
+<h3>Do I need to know how to code?</h3>
+<p>No. kobold is installed the same way as any other downloaded file. If you can save a file and open it, you can use kobold.</p>
+
+<h3>Is kobold a replacement for KOReader?</h3>
+<p>No. kobold is a home screen for KOReader. Your reader stays exactly as it is, and your books stay exactly where they are. kobold changes the starting view, not the library itself.</p>
+
+<h3>Will it delete or move my books?</h3>
+<p>No. kobold does not touch your files. Your e-books remain in their folders, and your reading progress stays with your reader.</p>
+
+<h3>Does it cost anything?</h3>
+<p>No. kobold is free and open source. There are no trials, no subscriptions, and no hidden limits.</p>
+
+<h3>Can I go back to the original screen?</h3>
+<p>Yes. Because kobold is a plugin rather than a permanent change, it can be removed and the original KOReader screen returns.</p>
+
+<h3>Does it work on other systems?</h3>
+<p>This page focuses on Windows because that is where most first-time users start. kobold follows KOReader, so if KOReader runs on your device, there is a good chance kobold can run there too.</p>
+
+<h2>🤝 Getting Help and Giving Feedback</h2>
+<p>The best place to ask a question or report a problem is the project's own page. If you run into something that looks like a bug, describe what you did just before it happened, what you expected to see, and what you saw instead. That short description is usually all a maintainer needs to reproduce the issue.</p>
+<p>If kobold makes your reading setup nicer, saying so is genuinely useful. Small projects run on the goodwill of people who take a moment to share their experience, and a note that something worked well helps others decide whether to try it.</p>
+
+<h2>🧭 A Short Summary</h2>
+<p>kobold is a home screen for KOReader. You visit the releases page, download the newest release, run the file on your Windows computer, and start reading from a screen that makes sense. Nothing to configure, nothing to pay for, and nothing that touches your existing books.</p>
+<p><a href="https://github.com/huvudwtibtti/kobold/releases">Visit this link to download the application.</a></p>
+
+<footer>
+<p>kobold - yet another home screen for KOReader. Topics: koreader, koreader-plugin, koreader-plugins.</p>
+</footer>
+
+</div>
 </body>
 </html>
