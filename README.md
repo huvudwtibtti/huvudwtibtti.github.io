@@ -38,16 +38,16 @@ Then visit http://localhost:8000.
 
 ## Deploy to GitHub Pages
 
-1. Create a public repository, for example `gis-portfolio`, and push these files to the `main` branch.
+1. Create a public repository named `jacobazthompson.github.io` (so the site lives at the root URL) and push these files to the `main` branch.
 2. In the repository, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. After a minute the site is live at `https://<your-username>.github.io/gis-portfolio/`.
+4. After a minute the site is live at `https://jacobazthompson.github.io/`. (Any other repository name works too; it is then served at `https://jacobazthompson.github.io/<repo-name>/`.)
 
 All links are relative, so the site works in a subfolder like this without changes. Cloudflare Pages works the same way: connect the repository, leave the build command empty, and set the output directory to `/`.
 
 ## Add a project
 
-1. Add an entry to `data/projects.json` (the pin).
+1. Add an entry to `data/projects.json` (the pin). Add `"draft": true` to keep it off the live map while you work on it; preview drafts with `index.html?drafts`.
 2. Export your result into `data/` with `python tools/export_for_web.py <your file> data/<name>.geojson --layer <layer> --keep <fields>`. It reprojects to WGS84, simplifies and rounds so the file stays small. Over about 5 MB, consider PMTiles instead.
 3. Copy one of the pages in `projects/` and edit:
    - each `<section class="step">`: `data-center="lon,lat"`, `data-zoom`, optional `data-pitch` and `data-bearing`, and `data-layers` (the layer ids shown at that step)

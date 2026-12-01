@@ -11,6 +11,8 @@ RAMPS = {
     "flood_exposure (viridis, sequential)": ["#2a788e", "#22a884", "#7ad151", "#bddf26", "#fde725"],
     "transit_walk_minutes (cividis, sequential)": ["#7c7b78", "#a69d75", "#c4b56c", "#e1cc55", "#fee838"],
     "burn_severity (inferno, sequential)": ["#6b6b6b", "#d44842", "#f37819", "#fcb519", "#fcffa4"],
+    "alumni_density (green sequential)": ["#3f8a6e", "#56a585", "#7cc4a2", "#acdfc4", "#e3f6ea"],
+    "dunkin (purple county fill, orange points)": ["#7b5cc4", "#ffa94d"],
     "text and UI": ["#e8ecef", "#a9b4bf", "#ffc857"],
 }
 ok = True

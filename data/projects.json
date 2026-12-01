@@ -1,14 +1,14 @@
 [
   {
     "id": "binghamton-alumni",
-    "title": "Binghamton alumni map",
+    "title": "Where are Binghamton alumni?",
     "place": "Binghamton, New York",
     "center": [
       -75.9695,
       42.0894
     ],
-    "zoom": 11,
-    "summary": "PLACEHOLDER: alumni map story, data and write-up coming soon.",
+    "zoom": 6.5,
+    "summary": "An interactive map of about 140,000 Binghamton University alumni across the US. Four in five live in the Northeast, and more than a third in New York City and Long Island.",
     "url": "projects/binghamton-alumni.html"
   },
   {
@@ -24,6 +24,18 @@
     "url": "projects/coachella-valley.html"
   },
   {
+    "id": "dunkin-ny-tn",
+    "title": "New York vs. Tennessee: the Dunkin' wager",
+    "place": "Central New York",
+    "center": [
+      -76.0,
+      42.95
+    ],
+    "zoom": 6.3,
+    "summary": "A friendly office bet settled with validated 2025 data: New York has 1,161 Dunkin' locations to Tennessee's 75, and 58 of its 62 counties have at least one.",
+    "url": "projects/dunkin-ny-tn.html"
+  },
+  {
     "id": "nyc-flood",
     "title": "New York flood exposure",
     "place": "New York City, New York",
@@ -33,7 +45,8 @@
     ],
     "zoom": 10.4,
     "summary": "PLACEHOLDER: Which neighborhoods and critical facilities sit in the highest coastal and stormwater flood exposure classes?",
-    "url": "projects/nyc-flood.html"
+    "url": "projects/nyc-flood.html",
+    "draft": true
   },
   {
     "id": "oregon-wildfire",
@@ -45,7 +58,8 @@
     ],
     "zoom": 9.8,
     "summary": "PLACEHOLDER EXAMPLE: How badly did a Cascades wildfire burn, and where did it burn hottest? Mapped from before and after Landsat images.",
-    "url": "projects/oregon-wildfire.html"
+    "url": "projects/oregon-wildfire.html",
+    "draft": true
   },
   {
     "id": "chicago-transit",
@@ -57,6 +71,7 @@
     ],
     "zoom": 10.3,
     "summary": "PLACEHOLDER EXAMPLE: How long is the walk to frequent transit, and who is left more than half an hour away?",
-    "url": "projects/chicago-transit.html"
+    "url": "projects/chicago-transit.html",
+    "draft": true
   }
 ]

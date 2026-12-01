@@ -57,7 +57,11 @@ window.PORTFOLIO.getStyle().then(function (basemap) {
 
   fetch("data/projects.json")
     .then((r) => r.json())
-    .then((projects) => {
+    .then((all) => {
+      // Projects marked "draft": true in data/projects.json stay off the map until they're ready.
+      // Add ?drafts to the URL to preview them.
+      const showDrafts = new URLSearchParams(location.search).has("drafts");
+      const projects = all.filter((p) => showDrafts || !p.draft);
       projects.forEach((p) => {
         const el = document.createElement("button");
         el.type = "button";
